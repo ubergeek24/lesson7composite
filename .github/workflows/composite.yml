@@ -1,0 +1,19 @@
+name: composite actions test
+
+on:
+ push:
+
+jobs:
+  composite-action:
+    name: job totest a composite action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: ./
+        id: compositeAction
+        with:
+          number1: 4
+          number2: 2
+      - run: echo ${{ steps.compositeAction.outputs.result }}
+        
+ 
